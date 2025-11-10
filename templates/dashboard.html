@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+  <div class="hero" style="background:linear-gradient(135deg,var(--accent2),var(--accent1))">
+    <h2 class="hero-title">Panel principal</h2>
+    <p class="lead">Bienvenido, <strong>{{ user.first_name|default:user.username }}</strong>. Aquí puedes gestionar tus gorras fácilmente.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="{% url 'gorra_create' %}">Crear gorra</a>
+      <a class="btn btn-ghost ms-2" href="{% url 'gorra_list' %}">Ver gorras</a>
+    </div>
+  </div>
+
+  <h3 class="mt-4">Últimas gorras</h3>
+  {% if gorras %}
+    <div class="gorra-grid">
+      {% for g in gorras %}
+        <div class="gorra-card">
+          <div class="gorra-thumb-top" aria-hidden="true">
+            {% if g.imagen_blob %}
+              <img class="gorra-thumb" src="data:{{ g.imagen_mime }};base64,{{ g.imagen_blob }}" alt="{{ g.nombre }}">
+            {% elif g.imagen %}
+              <img class="gorra-thumb" src="{{ g.imagen.url }}" alt="{{ g.nombre }}">
+            {% elif g.imagen_url %}
+              <img class="gorra-thumb" src="{% static g.imagen_url %}" alt="{{ g.nombre }}">
+            {% else %}
+              <div class="gorra-thumb empty center">Sin imagen</div>
+            {% endif %}
+          </div>
+          <div class="gorra-body">
+            <h5>{{ g.nombre }}</h5>
+            <p class="muted small mb-1">{{ g.descripcion|default:'Sin descripción' }}</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <span class="price-badge">${{ g.precio }}</span>
+              <div class="form-actions">
+                <a class="btn btn-sm btn-outline-secondary me-1" href="{% url 'gorra_detail' g.pk %}">Ver</a>
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'gorra_update' g.pk %}">Editar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">No hay gorras todavía.</p>
+  {% endif %}
+{% endblock %}

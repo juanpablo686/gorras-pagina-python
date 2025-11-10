@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+  <div class="card w-75">
+    <div class="row g-0">
+      <div class="col-md-4 p-3 center">
+          {% if gorra.imagen_blob %}
+            <img src="data:{{ gorra.imagen_mime }};base64,{{ gorra.imagen_blob }}" alt="{{ gorra.nombre }}" style="max-width:100%;border-radius:8px;">
+          {% elif gorra.imagen %}
+            <img src="{{ gorra.imagen.url }}" alt="{{ gorra.nombre }}" style="max-width:100%;border-radius:8px;">
+          {% elif gorra.imagen_url %}
+            <img src="{% static gorra.imagen_url %}" alt="{{ gorra.nombre }}" style="max-width:100%;border-radius:8px;margin:auto;">
+          {% else %}
+            <div class="center" style="height:160px; width:100%; background:rgba(255,255,255,0.02); border-radius:8px;">Sin imagen</div>
+          {% endif %}
+      </div>
+      <div class="col-md-8">
+        <div class="card-body">
+          <h3 class="card-title">{{ gorra.nombre }}</h3>
+          <p class="card-text">{{ gorra.descripcion }}</p>
+          <p><strong>Precio:</strong> ${{ gorra.precio }}</p>
+          <p><strong>Stock:</strong> {{ gorra.stock }}</p>
+          <div class="mt-3">
+            <a class="btn btn-secondary" href="{% url 'gorra_update' gorra.pk %}">Editar</a>
+            <a class="btn btn-danger" href="{% url 'gorra_delete' gorra.pk %}">Eliminar</a>
+            <a class="btn btn-link" href="{% url 'gorra_list' %}">Volver</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

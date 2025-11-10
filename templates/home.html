@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="hero">
+    <div class="blob" aria-hidden="true"></div>
+    <h2 class="hero-title display-5">Bienvenido al mundo de las Gorras</h2>
+    <p class="lead mb-2">Gestiona tu colección de gorras con una interfaz moderna, suave y pensada para tiendas. Regístrate, inicia sesión y administra tu inventario desde el panel.</p>
+    <p class="muted" style="max-width:60%">Controla stock, precios y fotos con un flujo sencillo. La tipografía y los contrastes están optimizados para lectura rápida.</p>
+    <div class="cta">
+      {% if not user.is_authenticated %}
+  <a class="btn btn-primary me-2" href="{% url 'register' %}">Regístrate</a>
+  <a class="btn btn-ghost" href="{% url 'login' %}">Iniciar sesión</a>
+      {% else %}
+        <a class="btn btn-ghost me-2" href="{% url 'dashboard' %}">Ir al panel</a>
+        <a class="btn btn-ghost" href="{% url 'logout' %}">Cerrar sesión</a>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="mt-4">
+    <h3 class="mb-3">¿Qué puedes hacer?</h3>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="gorra-card">
+          <h5>Registrar usuarios</h5>
+          <p class="muted">Permite que nuevos usuarios creen cuenta con su correo para acceder al panel.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="gorra-card">
+          <h5>CRUD de gorras</h5>
+          <p class="muted">Crear, ver, editar y eliminar gorras con imágenes y stock.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

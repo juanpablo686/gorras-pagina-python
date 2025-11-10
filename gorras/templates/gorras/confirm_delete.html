@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="card w-75">
+    <div class="card-body">
+      <h3 class="card-title text-danger">Eliminar Gorra</h3>
+      <p>¿Seguro que deseas eliminar "{{ gorra.nombre }}"?</p>
+      <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+        <a class="btn btn-secondary" href="{% url 'gorra_list' %}">Cancelar</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}

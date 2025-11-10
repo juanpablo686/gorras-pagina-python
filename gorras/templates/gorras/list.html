@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center">
+    <h2>Listado de gorras</h2>
+    <a class="btn btn-primary" href="{% url 'gorra_create' %}">Crear nueva gorra</a>
+  </div>
+  {% if gorras %}
+    <div class="gorra-grid mt-3">
+      {% for g in gorras %}
+        <div class="gorra-card">
+          <div class="gorra-thumb-top" aria-hidden="true">
+            {% if g.imagen_blob %}
+              <img class="gorra-thumb" src="data:{{ g.imagen_mime }};base64,{{ g.imagen_blob }}" alt="{{ g.nombre }}">
+            {% elif g.imagen %}
+              <img class="gorra-thumb" src="{{ g.imagen.url }}" alt="{{ g.nombre }}">
+            {% elif g.imagen_url %}
+              <img class="gorra-thumb" src="{% static g.imagen_url %}" alt="{{ g.nombre }}">
+            {% else %}
+              <div class="gorra-thumb empty center">Sin imagen</div>
+            {% endif %}
+          </div>
+          <div class="gorra-body">
+            <h5>{{ g.nombre }}</h5>
+            <p class="muted small mb-1">{{ g.descripcion|default:'Sin descripción' }}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="price-badge">${{ g.precio }}</span>
+              <div>
+                <a class="btn btn-sm btn-outline-light me-1" href="{% url 'gorra_detail' g.pk %}">Ver</a>
+                <a class="btn btn-sm btn-outline-light" href="{% url 'gorra_update' g.pk %}">Editar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">No hay gorras.</p>
+  {% endif %}
+{% endblock %}

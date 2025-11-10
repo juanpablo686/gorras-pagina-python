@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+  <section class="about-hero">
+    <div class="about-hero-inner">
+      <div>
+        <h2 class="display-6">Nosotros</h2>
+        <p class="lead">Diseñamos, producimos y vendemos gorras con estilo. Este proyecto es una demo funcional pensada para tiendas que necesitan un sistema sencillo y bonito para administrar productos y stock.</p>
+        <p class="muted">Combinamos estética y usabilidad para que la experiencia sea clara y agradable.</p>
+        <div class="mt-3">
+          <a class="btn btn-primary me-2" href="{% url 'gorra_list' %}">Ver catálogo</a>
+          <a class="btn btn-ghost" href="{% url 'register' %}">Únete</a>
+        </div>
+      </div>
+      <div class="about-hero-visual d-none d-md-block">
+        <img src="{% static 'img/gorra1.svg' %}" alt="Gorras" style="max-width:340px;">
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-4 container-fluid px-0">
+    <div class="container">
+      <h3 class="mb-3">Nuestra misión</h3>
+      <p class="muted">Ofrecer gorras con estilo y durabilidad, cuidando el diseño y la experiencia de compra de nuestros clientes. Esta aplicación muestra las operaciones básicas para administrar productos, usuarios y stock.</p>
+
+      <h3 class="mt-4 mb-3">Equipo</h3>
+      <div class="team-grid">
+        <div class="team-member">
+          <div class="avatar avatar-1 center mb-2" aria-hidden="true"></div>
+          <h5>Diseño</h5>
+          <p class="muted">Equipo creativo centrado en piezas atractivas y cómodas.</p>
+        </div>
+        <div class="team-member">
+          <div class="avatar avatar-2 center mb-2" aria-hidden="true"></div>
+          <h5>Producción</h5>
+          <p class="muted">Control de calidad y procesos para la mejor terminación.</p>
+        </div>
+        <div class="team-member">
+          <div class="avatar avatar-3 center mb-2" aria-hidden="true"></div>
+          <h5>Comercio</h5>
+          <p class="muted">Gestión del stock y atención al cliente eficiente.</p>
+        </div>
+        <div class="team-member">
+          <div class="avatar avatar-4 center mb-2" aria-hidden="true"></div>
+          <h5>Marketing</h5>
+          <p class="muted">Posicionamiento y comunicación con los clientes.</p>
+        </div>
+      </div>
+
+      <h3 class="mt-4">Contacto</h3>
+      <p class="muted">Correo: contacto@gorras-ejemplo.local — Teléfono: +57 300 000 0000</p>
+    </div>
+  </section>
+{% endblock %}

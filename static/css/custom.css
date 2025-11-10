@@ -1,0 +1,204 @@
+/* Vibrant, readable theme for the Gorras project */
+:root{
+	--accent1: #ff6b6b;   /* coral */
+	--accent2: #845ef7;   /* violet */
+	--accent3: #20c997;   /* teal */
+	--bg-light: #f6fbff;  /* very light */
+	--card: #ffffff;
+	--text: #0b2330;      /* deep navy for high contrast */
+	--muted: #516775;     /* slate */
+}
+
+html,body{height:100%;}
+.container{max-width:1100px}
+
+body{
+	margin:0;
+	font-family: 'Inter', 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	background: linear-gradient(180deg, var(--bg-light), #eef9ff 120%);
+	color:var(--text);
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+}
+
+/* Hero */
+.hero{
+	background: linear-gradient(135deg, var(--accent2), var(--accent1));
+	padding:2rem 1.2rem;
+	border-radius:14px;
+	box-shadow: 0 20px 40px rgba(20,40,60,0.06);
+	margin-bottom:1rem;
+	position:relative;
+	overflow:hidden;
+}
+.hero h2{
+	font-size:2.1rem;margin-bottom:.4rem;color: #ffffff;line-height:1.05;font-weight:700;letter-spacing: -0.02em;
+}
+.hero p{color:rgba(255,255,255,0.92);font-weight:500}
+.hero .cta{margin-top:1rem}
+.btn-ghost{background:transparent;border:2px solid rgba(255,255,255,0.18);color:rgba(255,255,255,0.9);font-weight:600}
+
+/* Animated gradient blob */
+.blob{
+	position:absolute; right:-80px; top:-60px; width:320px; height:320px; border-radius:50%;
+	background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), transparent 25%),
+				conic-gradient(from 0deg, var(--accent1), var(--accent2), var(--accent3));
+	filter: blur(24px); opacity:.95; transform: rotate(0deg);
+	animation: floaty 8s ease-in-out infinite;
+}
+@keyframes floaty{0%{transform: translateY(0) rotate(0);}50%{transform: translateY(-10px) rotate(12deg);}100%{transform: translateY(0) rotate(0);}}
+
+.\/* Cards *\/
+.gorra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;align-items:start}
+.gorra-card{background:var(--card);padding:0.6rem;border-radius:12px;box-shadow:0 8px 26px rgba(8,24,40,0.06);transition:transform .22s ease, box-shadow .22s ease;min-height:240px;display:flex;flex-direction:column}
+.gorra-card:hover{transform:translateY(-6px);box-shadow:0 22px 46px rgba(8,24,40,0.09)}
+/* Cards */
+.gorra-grid {
+    display: grid;
+    gap: 1.5rem;
+    align-items: stretch;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.gorra-card {
+    background: var(--card);
+    padding: 0;
+    border-radius: 12px;
+    box-shadow: 0 8px 26px rgba(8,24,40,0.06);
+    transition: transform .22s ease, box-shadow .22s ease;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100%;
+}
+
+.gorra-thumb-top {
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #f8f9fa;
+    width: 100%;
+}
+
+.gorra-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gorra-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.gorra-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 46px rgba(8,24,40,0.09);
+}
+
+.gorra-card h5 {
+    margin: 0 0 .45rem;
+    color: var(--text);
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 1100px) {
+    .gorra-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .gorra-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .gorra-thumb-top {
+        aspect-ratio: 4/3;
+    }
+}
+.price-badge{display:inline-block;background:linear-gradient(90deg,var(--accent3),var(--accent2));padding:.35rem .7rem;border-radius:999px;color:#ffffff;font-weight:700}
+
+/* Buttons */
+.btn-primary{
+	background:linear-gradient(90deg,var(--accent2),var(--accent1));
+	border:none;color:#fff;font-weight:700;box-shadow:0 12px 28px rgba(36,55,80,0.08);transition:transform .12s ease, filter .12s ease}
+.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.03)}
+
+/* small flourishes */
+.muted{opacity:.9;color:var(--muted)}
+.center{display:flex;align-items:center;justify-content:center}
+
+/* forms */
+input.form-control, textarea.form-control{background:rgba(2,6,23,0.03);border:1px solid rgba(2,6,23,0.06);color:var(--text);border-radius:8px}
+input::placeholder, textarea::placeholder{color:rgba(81,103,117,0.45)}
+
+/* navbar tweaks */
+.navbar-brand{font-weight:700;color:var(--accent2) !important}
+.navbar .nav-link{color:var(--text) !important}
+
+/* forms/buttons spacing */
+.form-actions{display:flex;gap:.75rem;align-items:center}
+
+/* footer spacing */
+footer{margin-top:2rem;padding:1rem 0;color:var(--muted)}
+
+/* Utility tweaks for better readability */
+h1,h2,h3,h4{color:var(--text);font-family:'Poppins', 'Inter', sans-serif}
+
+/* About page styles */
+.about-hero{background:linear-gradient(135deg,var(--accent2),var(--accent1));padding:2rem;border-radius:14px;color:#fff;margin-bottom:1rem}
+.about-hero-inner{display:flex;gap:1.5rem;align-items:center;justify-content:space-between}
+.about-hero-visual img{filter:drop-shadow(0 12px 28px rgba(8,24,40,0.08))}
+
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:1rem}
+.team-member{background:var(--card);padding:1rem;border-radius:12px;box-shadow:0 8px 20px rgba(12,30,45,0.04);text-align:center}
+.avatar{width:84px;height:84px;border-radius:50%;display:inline-block}
+.avatar-1{background:linear-gradient(90deg,var(--accent1),var(--accent3))}
+.avatar-2{background:linear-gradient(90deg,var(--accent2),var(--accent1))}
+.avatar-3{background:linear-gradient(90deg,var(--accent3),var(--accent2))}
+.avatar-4{background:linear-gradient(90deg,#ffd166,#ff6b6b)}
+
+/* Auth (login/register) styles */
+.auth-wrapper{display:flex;align-items:center;justify-content:center;padding:2rem 0}
+.auth-card{display:flex;flex-direction:row;background:linear-gradient(180deg, #ffffff, #fbfdff);border-radius:14px;box-shadow:0 18px 48px rgba(12,30,45,0.08);overflow:hidden;max-width:920px;width:100%;}
+.auth-visual{background:linear-gradient(135deg,var(--accent3),var(--accent2));color:#fff;padding:2rem 1.5rem;min-width:260px}
+.auth-form{padding:2rem;flex:1}
+.auth-form h3{margin-bottom:0.75rem}
+
+@media (max-width: 767px){
+	.about-hero-inner{flex-direction:column;align-items:flex-start}
+	.about-hero-visual{display:none}
+	.auth-card{flex-direction:column}
+	.auth-visual{display:none}
+}
+
+/* subtle input focus */
+input.form-control:focus, textarea.form-control:focus{box-shadow:0 6px 18px rgba(36,55,80,0.06);border-color:rgba(132,94,247,0.6)}
+
+
+/* Thumbnail and vertical card layout */
+.gorra-thumb-top{width:100%;height:160px;display:block;overflow:hidden;border-radius:10px}
+.gorra-thumb{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+.gorra-thumb.empty{background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#fff;width:100%;height:100%;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:600;padding:8px;text-align:center}
+
+/* Ensure price and actions don't wrap awkwardly */
+.gorra-card .price-badge{flex-shrink:0}
+.gorra-card .form-actions a{white-space:nowrap}
+
+/* cuerpo de tarjeta */
+.gorra-body{padding:0.6rem 0 0.2rem 0;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.gorra-body p.muted.small{margin-bottom:8px}
+
+/* Truncar descripción a 2 líneas para que las tarjetas mantengan altura uniforme */
+.gorra-card p.muted.small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-clamp:2}
+
+
+
+
