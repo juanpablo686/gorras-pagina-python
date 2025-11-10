@@ -1,4 +1,5 @@
 import os
+import re
 from django.core.management.base import BaseCommand
 from django.conf import settings
 from django.db.models import Q
@@ -18,11 +19,11 @@ class Command(BaseCommand):
             self.stdout.write(self.style.ERROR(f'No existe {media_dir}. Ejecuta sync_images_to_media primero.'))
             return
 
-        # aceptar imágenes comunes
-        allowed_ext = ('.svg', '.png', '.jpg', '.jpeg', '.gif', '.webp')
-        files = [f for f in os.listdir(media_dir) if os.path.isfile(os.path.join(media_dir, f)) and f.lower().endswith(allowed_ext)]
+        # aceptar imágenes que sigan patrón imageN.ext
+        pattern = re.compile(r'^image\d+\.(svg|png|jpe?g|gif|webp|avif)$', re.IGNORECASE)
+        files = [f for f in os.listdir(media_dir) if os.path.isfile(os.path.join(media_dir, f)) and pattern.match(f)]
         if not files:
-            self.stdout.write(self.style.ERROR('No se encontraron archivos en media/gorras/.'))
+            self.stdout.write(self.style.ERROR('No se encontraron archivos imageN.* en media/gorras/.'))
             return
 
         files.sort()

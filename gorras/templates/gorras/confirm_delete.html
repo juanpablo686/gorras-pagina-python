@@ -1,13 +1,17 @@
 {% extends 'base.html' %}
 {% block content %}
-  <div class="card w-75">
-    <div class="card-body">
-      <h3 class="card-title text-danger">Eliminar Gorra</h3>
-      <p>¿Seguro que deseas eliminar "{{ gorra.nombre }}"?</p>
-      <form method="post">
+  <div class="form-wrapper">
+    <div class="form-card delete-confirm">
+      <div class="text-center mb-4">
+        <div class="warning-icon mb-3">⚠️</div>
+        <h3 class="text-danger mb-3">Eliminar Gorra</h3>
+        <p class="lead">¿Estás seguro de que deseas eliminar <strong>"{{ gorra.nombre }}"</strong>?</p>
+        <p class="text-muted small">Esta acción no se puede deshacer.</p>
+      </div>
+      <form method="post" class="d-flex gap-2 justify-content-center">
         {% csrf_token %}
         <button type="submit" class="btn btn-danger">Sí, eliminar</button>
-        <a class="btn btn-secondary" href="{% url 'gorra_list' %}">Cancelar</a>
+        <a class="btn btn-outline-secondary" href="{% url 'gorra_list' %}">Cancelar</a>
       </form>
     </div>
   </div>

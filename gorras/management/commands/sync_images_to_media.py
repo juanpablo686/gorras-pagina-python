@@ -1,4 +1,5 @@
 import os
+import re
 import shutil
 from django.core.management.base import BaseCommand
 from django.conf import settings
@@ -7,7 +8,7 @@ from django.contrib.staticfiles import finders
 
 from gorras.models import Gorra
 
-ALLOWED_EXT = ('.svg', '.png', '.jpg', '.jpeg', '.gif', '.webp')
+ALLOWED_EXT = ('.svg', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.avif')
 
 
 class Command(BaseCommand):
@@ -30,22 +31,22 @@ class Command(BaseCommand):
 
         dst_dir = os.path.join(settings.MEDIA_ROOT, 'gorras')
         os.makedirs(dst_dir, exist_ok=True)
-
         files = []
         try:
             if os.path.isdir(src_dir):
-                files = [f for f in os.listdir(src_dir) if f.lower().endswith(ALLOWED_EXT)]
+                # Solo archivos tipo imageN.ext
+                pattern = re.compile(r'^image\d+\.(svg|png|jpe?g|gif|webp|avif)$', re.IGNORECASE)
+                files = [f for f in os.listdir(src_dir) if pattern.match(f)]
             else:
-                # Como fallback, intentar encontrar archivos conocidos mediante finders
-                # buscamos patrones comunes img/*.ext dentro de los staticfiles registrados
-                # esto es menos eficiente pero robusto para despliegues donde staticfiles
-                # están empaquetados en app dirs.
+                # Fallback: buscar algunos archivos conocidos mediante finders
                 possible = []
-                # No listamos todo el storage; intentamos detectar archivos por nombres comunes
-                for name in [f'image11.webp', 'image12.webp', 'gorra1.svg', 'gorra2.svg', 'gorra3.svg']:
-                    found = finders.find(f'img/{name}')
-                    if found and os.path.isfile(found):
-                        possible.append(os.path.basename(found))
+                for n in range(1, 51):
+                    for ext in ["webp", "png", "jpg", "jpeg", "avif", "gif", "svg"]:
+                        name = f'image{n}.{ext}'
+                        found = finders.find(f'img/{name}')
+                        if found and os.path.isfile(found):
+                            possible.append(os.path.basename(found))
+                            break
                 files = possible
         except Exception:
             self.stdout.write(self.style.ERROR(f'No se encontró la carpeta {src_dir} ni archivos estáticos detectables.'))

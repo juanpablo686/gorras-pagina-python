@@ -1,54 +1,103 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block content %}
-  <section class="about-hero">
-    <div class="about-hero-inner">
-      <div>
-        <h2 class="display-6">Nosotros</h2>
-        <p class="lead">Diseñamos, producimos y vendemos gorras con estilo. Este proyecto es una demo funcional pensada para tiendas que necesitan un sistema sencillo y bonito para administrar productos y stock.</p>
-        <p class="muted">Combinamos estética y usabilidad para que la experiencia sea clara y agradable.</p>
-        <div class="mt-3">
-          <a class="btn btn-primary me-2" href="{% url 'gorra_list' %}">Ver catálogo</a>
-          <a class="btn btn-ghost" href="{% url 'register' %}">Únete</a>
+  <section class="about-hero-modern">
+    <div class="blob" aria-hidden="true"></div>
+    <div class="about-content">
+      <div class="about-text animate-fade-in">
+        <h2 class="display-4 mb-3">Nosotros</h2>
+        <p class="lead mb-3">Diseñamos, producimos y vendemos gorras con estilo único. Este proyecto es una demo funcional pensada para tiendas que necesitan un sistema elegante para administrar productos y stock.</p>
+        <p class="hero-subtitle">Combinamos estética moderna y usabilidad excepcional para que cada experiencia sea memorable.</p>
+        <div class="mt-4 cta-group">
+          <a class="btn btn-primary btn-lg" href="{% url 'gorra_list' %}">Ver catálogo</a>
+          <a class="btn btn-ghost btn-lg ms-2" href="{% url 'register' %}">Únete ahora</a>
         </div>
       </div>
-      <div class="about-hero-visual d-none d-md-block">
-        <img src="{% static 'img/gorra1.svg' %}" alt="Gorras" style="max-width:340px;">
+      <div class="about-visual animate-slide-in">
+        <div class="cap-showcase">
+          <img src="{% static 'img/image11.webp' %}" alt="Gorra principal" class="cap-main">
+          <div class="cap-float cap-1">
+            <img src="{% static 'img/image13.webp' %}" alt="Gorra estilo 1">
+          </div>
+          <div class="cap-float cap-2">
+            <img src="{% static 'img/image15.webp' %}" alt="Gorra estilo 2">
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="mt-4 container-fluid px-0">
+  <section class="features-section">
     <div class="container">
-      <h3 class="mb-3">Nuestra misión</h3>
-      <p class="muted">Ofrecer gorras con estilo y durabilidad, cuidando el diseño y la experiencia de compra de nuestros clientes. Esta aplicación muestra las operaciones básicas para administrar productos, usuarios y stock.</p>
-
-      <h3 class="mt-4 mb-3">Equipo</h3>
-      <div class="team-grid">
-        <div class="team-member">
-          <div class="avatar avatar-1 center mb-2" aria-hidden="true"></div>
-          <h5>Diseño</h5>
-          <p class="muted">Equipo creativo centrado en piezas atractivas y cómodas.</p>
+      <h3 class="text-center mb-5 section-title">¿Por qué elegirnos?</h3>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <h5>Diseño único</h5>
+          <p>Cada gorra es una pieza cuidadosamente diseñada con atención al detalle y tendencias actuales.</p>
         </div>
-        <div class="team-member">
-          <div class="avatar avatar-2 center mb-2" aria-hidden="true"></div>
-          <h5>Producción</h5>
-          <p class="muted">Control de calidad y procesos para la mejor terminación.</p>
+        <div class="feature-card">
+          <div class="feature-icon">✨</div>
+          <h5>Calidad premium</h5>
+          <p>Materiales seleccionados y procesos rigurosos garantizan durabilidad y comodidad.</p>
         </div>
-        <div class="team-member">
-          <div class="avatar avatar-3 center mb-2" aria-hidden="true"></div>
-          <h5>Comercio</h5>
-          <p class="muted">Gestión del stock y atención al cliente eficiente.</p>
+        <div class="feature-card">
+          <div class="feature-icon">🚀</div>
+          <h5>Envío rápido</h5>
+          <p>Entrega eficiente a todo el país con seguimiento en tiempo real de tu pedido.</p>
         </div>
-        <div class="team-member">
-          <div class="avatar avatar-4 center mb-2" aria-hidden="true"></div>
-          <h5>Marketing</h5>
-          <p class="muted">Posicionamiento y comunicación con los clientes.</p>
+        <div class="feature-card">
+          <div class="feature-icon">💎</div>
+          <h5>Estilo garantizado</h5>
+          <p>Nuestras gorras combinan moda, funcionalidad y personalidad en cada modelo.</p>
         </div>
       </div>
+    </div>
+  </section>
 
-      <h3 class="mt-4">Contacto</h3>
-      <p class="muted">Correo: contacto@gorras-ejemplo.local — Teléfono: +57 300 000 0000</p>
+  <section class="team-section">
+    <div class="container">
+      <h3 class="text-center mb-4 section-title">Nuestro equipo</h3>
+      <p class="text-center muted mb-5">Profesionales apasionados trabajando para ofrecerte lo mejor</p>
+      <div class="team-grid-modern">
+        <div class="team-card">
+          <div class="team-avatar avatar-1"></div>
+          <h5>Diseño Creativo</h5>
+          <p class="muted">Innovación en cada pieza, adaptándonos a las últimas tendencias globales.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar avatar-2"></div>
+          <h5>Producción</h5>
+          <p class="muted">Control de calidad exhaustivo y procesos optimizados para la mejor terminación.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar avatar-3"></div>
+          <h5>Comercio</h5>
+          <p class="muted">Gestión eficiente del stock y atención personalizada a cada cliente.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar avatar-4"></div>
+          <h5>Marketing</h5>
+          <p class="muted">Estrategias digitales para conectar con nuestra comunidad de fans.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="container text-center">
+      <h3 class="mb-3">¿Tienes preguntas?</h3>
+      <p class="lead muted mb-4">Estamos aquí para ayudarte. Contáctanos por cualquier medio.</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <span class="contact-icon">📧</span>
+          <span>contacto@gorras-ejemplo.local</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📱</span>
+          <span>+57 300 000 0000</span>
+        </div>
+      </div>
     </div>
   </section>
 {% endblock %}

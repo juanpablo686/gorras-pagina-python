@@ -1,34 +1,97 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block content %}
-  <section class="hero">
+  <section class="hero-splash">
     <div class="blob" aria-hidden="true"></div>
-    <h2 class="hero-title display-5">Bienvenido al mundo de las Gorras</h2>
-    <p class="lead mb-2">Gestiona tu colección de gorras con una interfaz moderna, suave y pensada para tiendas. Regístrate, inicia sesión y administra tu inventario desde el panel.</p>
-    <p class="muted" style="max-width:60%">Controla stock, precios y fotos con un flujo sencillo. La tipografía y los contrastes están optimizados para lectura rápida.</p>
-    <div class="cta">
+    <div class="hero-content animate-fade-in">
+      <h1 class="hero-title display-3 mb-3">Bienvenido al mundo de las Gorras</h1>
+      <p class="hero-lead mb-3">Gestiona tu colección de gorras con una interfaz moderna y profesional. Diseñada para tiendas que quieren destacar.</p>
+      <p class="hero-subtitle mb-4">Controla stock, precios y fotografías con un flujo intuitivo. Sistema optimizado para lectura rápida y navegación fluida.</p>
+      <div class="cta-group">
+        {% if not user.is_authenticated %}
+          <a class="btn btn-primary btn-lg shadow-lg" href="{% url 'register' %}">Regístrate gratis</a>
+          <a class="btn btn-ghost btn-lg ms-2" href="{% url 'login' %}">Iniciar sesión</a>
+        {% else %}
+          <a class="btn btn-primary btn-lg shadow-lg" href="{% url 'dashboard' %}">Ir al Dashboard</a>
+          <a class="btn btn-ghost btn-lg ms-2" href="{% url 'gorra_list' %}">Ver catálogo</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="hero-preview">
+      <div class="preview-card animate-slide-in">
+        <img src="{% static 'img/image11.webp' %}" alt="Preview gorra 1" class="preview-img">
+      </div>
+      <div class="preview-card animate-slide-in delay-1">
+        <img src="{% static 'img/image13.webp' %}" alt="Preview gorra 2" class="preview-img">
+      </div>
+      <div class="preview-card animate-slide-in delay-2">
+        <img src="{% static 'img/image15.webp' %}" alt="Preview gorra 3" class="preview-img">
+      </div>
+    </div>
+  </section>
+
+  <section class="features-home">
+    <div class="container">
+      <h3 class="text-center mb-5 section-title">¿Qué puedes hacer?</h3>
+      <div class="features-grid-home">
+        <div class="feature-box">
+          <div class="feature-icon-lg">👤</div>
+          <h4>Registrar usuarios</h4>
+          <p class="muted">Permite que nuevos usuarios creen cuenta con su correo para acceder al panel administrativo completo.</p>
+          <a href="{% url 'register' %}" class="feature-link">Crear cuenta →</a>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon-lg">📦</div>
+          <h4>CRUD de gorras</h4>
+          <p class="muted">Crear, visualizar, editar y eliminar gorras con imágenes de alta calidad, descripciones y control de stock.</p>
+          <a href="{% url 'gorra_list' %}" class="feature-link">Ver gorras →</a>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon-lg">🎨</div>
+          <h4>Modo oscuro</h4>
+          <p class="muted">Interfaz adaptable con modo claro y oscuro para trabajar cómodamente en cualquier momento del día.</p>
+          <button class="feature-link" onclick="document.getElementById('themeToggle').click()">Probar ahora →</button>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon-lg">📊</div>
+          <h4>Dashboard completo</h4>
+          <p class="muted">Panel de control con visualización de inventario, ordenamiento, búsqueda y paginación optimizada.</p>
+          <a href="{% url 'dashboard' %}" class="feature-link">Explorar →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-card">
+      <h3 class="mb-3">¿Listo para comenzar?</h3>
+      <p class="lead mb-4">Únete a la plataforma y gestiona tu inventario como un profesional</p>
       {% if not user.is_authenticated %}
-  <a class="btn btn-primary me-2" href="{% url 'register' %}">Regístrate</a>
-  <a class="btn btn-ghost" href="{% url 'login' %}">Iniciar sesión</a>
+        <a class="btn btn-primary btn-lg" href="{% url 'register' %}">Crear cuenta gratuita</a>
       {% else %}
-        <a class="btn btn-ghost me-2" href="{% url 'dashboard' %}">Ir al panel</a>
-        <a class="btn btn-ghost" href="{% url 'logout' %}">Cerrar sesión</a>
+        <a class="btn btn-primary btn-lg" href="{% url 'gorra_create' %}">Crear nueva gorra</a>
       {% endif %}
     </div>
   </section>
 
-  <section class="mt-4">
-    <h3 class="mb-3">¿Qué puedes hacer?</h3>
-    <div class="row g-3">
-      <div class="col-md-6">
-        <div class="gorra-card">
-          <h5>Registrar usuarios</h5>
-          <p class="muted">Permite que nuevos usuarios creen cuenta con su correo para acceder al panel.</p>
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">44+</div>
+          <div class="stat-label">Gorras disponibles</div>
         </div>
-      </div>
-      <div class="col-md-6">
-        <div class="gorra-card">
-          <h5>CRUD de gorras</h5>
-          <p class="muted">Crear, ver, editar y eliminar gorras con imágenes y stock.</p>
+        <div class="stat-item">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Responsive</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">⚡</div>
+          <div class="stat-label">Rápido y optimizado</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">🎯</div>
+          <div class="stat-label">Fácil de usar</div>
         </div>
       </div>
     </div>

@@ -7,7 +7,21 @@ from .models import Gorra
 import base64
 from django.conf import settings
 import os
+from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 
+
+def _interleave(items):
+    """Devuelve una nueva lista intercalando primero-último para evitar repeticiones visuales."""
+    items = list(items)
+    res = []
+    i, j = 0, len(items) - 1
+    while i <= j:
+        res.append(items[i])
+        if i != j:
+            res.append(items[j])
+        i += 1
+        j -= 1
+    return res
 
 def home(request):
     return render(request, 'home.html')
@@ -58,17 +72,59 @@ def logout_view(request):
     return redirect('login')
 
 
+def _apply_order(qs, order):
+    if order == 'price_asc':
+        return qs.order_by('precio', 'pk')
+    if order == 'price_desc':
+        return qs.order_by('-precio', 'pk')
+    if order == 'created_desc':
+        return qs.order_by('-creada')
+    if order == 'name_desc':
+        return qs.order_by('-nombre')
+    if order == 'random':
+        return qs.order_by('?')
+    # default name asc
+    return qs.order_by('nombre')
+
 @login_required
 def dashboard(request):
-    # bienvenida
-    gorras = Gorra.objects.all().order_by('-creada')  # Ordenar por fecha de creación, más recientes primero
-    return render(request, 'dashboard.html', {'gorras': gorras})
+    order = request.GET.get('order', 'name_asc')
+    qs = _apply_order(Gorra.objects.all(), order)
+    items = list(qs)
+    # si no es random, intercalar
+    if order != 'random':
+        items = _interleave(items)
+    paginator = Paginator(items, 12)
+    page = request.GET.get('page', 1)
+    try:
+        gorras = paginator.page(page)
+    except PageNotAnInteger:
+        gorras = paginator.page(1)
+    except EmptyPage:
+        gorras = paginator.page(paginator.num_pages)
+    return render(request, 'dashboard.html', {'gorras': gorras, 'order': order})
 
 
 @login_required
 def gorra_list(request):
-    gorras = Gorra.objects.all()
-    return render(request, 'gorras/list.html', {'gorras': gorras})
+    q = request.GET.get('q', '').strip()
+    order = request.GET.get('order', 'name_asc')
+    gorras_qs = Gorra.objects.all()
+    if q:
+        gorras_qs = gorras_qs.filter(nombre__icontains=q)
+    gorras_qs = _apply_order(gorras_qs, order)
+    items = list(gorras_qs)
+    if order != 'random':
+        items = _interleave(items)
+    paginator = Paginator(items, 12)
+    page = request.GET.get('page', 1)
+    try:
+        gorras = paginator.page(page)
+    except PageNotAnInteger:
+        gorras = paginator.page(1)
+    except EmptyPage:
+        gorras = paginator.page(paginator.num_pages)
+    return render(request, 'gorras/list.html', {'gorras': gorras, 'q': q, 'order': order})
 
 
 @login_required
